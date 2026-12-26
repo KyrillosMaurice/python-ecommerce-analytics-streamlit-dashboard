@@ -2,7 +2,7 @@
 
 An interactive, end-to-end Python analytics platform featuring **Cohort Retention Analysis**, **RFM Customer Segmentation**, **SciPy Statistical Hypothesis Testing**, and a dark-mode **Streamlit + Plotly Executive Dashboard**.
 
-> **Live Interactive Dashboard:** *(Add your Streamlit Cloud link here after deployment)*
+> **Live Interactive Dashboard:** https://python-ecommerce-analytics-app-dashboard-ccce2hxfsxdtu9hskop9p.streamlit.app/
 
 ---
 
