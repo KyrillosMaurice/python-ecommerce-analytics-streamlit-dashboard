@@ -1,3 +1,8 @@
+<img width="1344" height="756" alt="analytics_dashboard_banner" src="https://github.com/user-attachments/assets/c44bf58f-bd9e-4522-b743-af5f151a2d4e" />
+<img width="960" height="514" alt="dashboard_demo" src="https://github.com/user-attachments/assets/3a722fce-b853-4d6a-a0f5-2b16808bd13e" />
+
+
+
 # E-Commerce Customer Analytics & Executive Dashboard
 
 An interactive, end-to-end Python analytics platform featuring **Cohort Retention Analysis**, **RFM Customer Segmentation**, **SciPy Statistical Hypothesis Testing**, and a dark-mode **Streamlit + Plotly Executive Dashboard**.
