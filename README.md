@@ -1,35 +1,45 @@
-# E-Commerce Automated Data Cleaning Pipeline
+# E-Commerce Customer Analytics & Executive Dashboard
 
-An object-oriented Python data engineering pipeline built with **Pandas** and **NumPy** to ingest, clean, validate, and enrich messy e-commerce sales data, complete with an automated **Data Quality Report**.
+An interactive, end-to-end Python analytics platform featuring **Cohort Retention Analysis**, **RFM Customer Segmentation**, **SciPy Statistical Hypothesis Testing**, and a dark-mode **Streamlit + Plotly Executive Dashboard**.
+
+> **Live Interactive Dashboard:** *(Add your Streamlit Cloud link here after deployment)*
 
 ---
 
 ## Key Features
 
-- **Modular OOP Architecture:** Clean separation between synthetic data generation (`RawDataGenerator`), data cleaning (`EcommerceDataCleaner`), and pipeline orchestration (`main.py`).
-- **Vectorized Transformations:** Uses `NumPy` (`np.where`, `np.abs`, `np.select`) for high-performance flagging, correction, and order tier segmentation.
-- **Smart Imputation:** Imputes missing prices using **category-level medians** (`groupby().transform('median')`) rather than global averages.
-- **Mixed-Format Date Parsing:** Safely parses inconsistent date formats and drops invalid records while tracking dropped counts.
-- **Data Quality Audit Report:** Automatically tracks and prints rows ingested, duplicates removed, missing prices imputed, invalid dates dropped, negative quantities fixed, and total clean revenue.
-- **Graceful Error Handling:** Explicit `try/except` handling for missing files and unexpected I/O errors.
+- **Executive Streamlit Dashboard (`app.py`):**
+  - Dynamic sidebar filters (`Month Range`, `Category`, `Region`, `Payment Method`) updating all KPIs, charts, and tables in real time.
+  - Custom dark-mode UI with KPI cards and one-click **Excel Export (`.xlsx`)**.
+- **Customer Retention & RFM Engine (`src/analyzer.py`):**
+  - **Cohort Retention Matrix:** Tracks monthly repeat-purchase rates across customer acquisition cohorts.
+  - **RFM Segmentation:** Classifies customers into `Champions`, `Loyal Customers`, `Potential Loyalists`, `At Risk`, and `Hibernating` using vectorized `NumPy` rules.
+- **Statistical Hypothesis Testing (`SciPy`):**
+  - **One-Way ANOVA:** Validates revenue differences across product categories (`p < 0.05`).
+  - **Welch's T-Test:** Evaluates Q4 peak-season vs. non-peak order value differences.
+- **Standalone HTML Report (`src/visualizer.py`):**
+  - Generates an offline interactive `Plotly` HTML report via `python main.py`.
 
 ---
 
 ## Project Structure
 
 ```text
-ecommerce_cleaning_project/
+ecommerce_customer_analytics/
+├── .streamlit/
+│   └── config.toml                  # Custom dark theme configuration
 ├── data/
-│   ├── raw_ecommerce_sales.csv      # Generated messy dataset
-│   └── clean_ecommerce_sales.csv    # Cleaned & enriched dataset
+│   └── ecommerce_transactions.csv   # 12-month synthetic transaction dataset
+├── reports/
+│   └── interactive_eda_report.html  # Standalone interactive Plotly report
 ├── src/
 │   ├── __init__.py
-│   ├── data_generator.py            # Synthetic messy data generator class
-│   └── cleaner.py                   # OOP cleaning & feature engineering pipeline
-├── notebooks/
-│   └── 01_pipeline_demo.ipynb       # Interactive demo notebook
-├── main.py                          # Single-command pipeline runner
-├── requirements.txt                 # Project dependencies
+│   ├── data_generator.py            # Synthetic 12-month e-commerce generator
+│   ├── analyzer.py                  # Cohort, RFM & SciPy statistical engine
+│   └── visualizer.py                # Interactive Plotly chart builder
+├── app.py                           # Live Streamlit executive dashboard
+├── main.py                          # CLI pipeline runner
+├── requirements.txt
 └── README.md
 ```
 
@@ -38,24 +48,27 @@ ecommerce_cleaning_project/
 ## Tech Stack
 
 - **Python 3.10+**
-- **Pandas** (DataFrames, `groupby`, `transform`, `to_datetime`, string cleaning)
-- **NumPy** (Vectorized operations, `np.where`, `np.abs`, `np.select`)
-- **Pathlib** (OS-independent file path management)
-- **Jupyter Notebook** (Interactive pipeline showcase)
+- **Streamlit** (Interactive web dashboard)
+- **Plotly** (Interactive charts, heatmaps, treemaps, box plots)
+- **Pandas & NumPy** (Data manipulation & vectorized segmentation)
+- **SciPy** (ANOVA & Welch's T-Test)
+- **OpenPyXL** (Formatted Excel export)
 
 ---
 
-## How to Run
+## How to Run Locally
 
 1. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Run the full pipeline:**
+2. **Launch the interactive dashboard:**
+   ```bash
+   streamlit run app.py
+   ```
+
+3. *(Optional)* **Run the CLI analytics & HTML report pipeline:**
    ```bash
    python main.py
    ```
-
-3. **Explore the demo notebook:**
-   Open `notebooks/01_pipeline_demo.ipynb` in VS Code or Jupyter to view the interactive output.

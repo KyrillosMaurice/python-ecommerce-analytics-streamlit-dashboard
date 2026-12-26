@@ -1,14 +1,14 @@
-# Ignore Python and Jupyter cache files
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python & Jupyter cache
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
-# Ignore virtual environment directories
-venv/
-.venv/
-env/
-
-# Ignore OS-generated and personal VS Code files
+# OS & IDE files
 .DS_Store
 Thumbs.db
 .vscode/

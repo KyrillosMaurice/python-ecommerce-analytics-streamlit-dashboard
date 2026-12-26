@@ -1,2 +1,7 @@
 pandas
 numpy
+scipy
+plotly
+nbformat
+streamlit
+openpyxl
